@@ -1,0 +1,75 @@
+OSHO Discourse Downloader - Project Summary
+===========================================
+
+This is a Python project for building a reliable local library of OSHO audio
+discourses from oshoworld.com.
+
+Workflow
+--------
+
+  oshoworld.com sitemap/API -> catalog.py -> probe_output/catalog.json
+                                               -> osho_dl.py -> audio library
+                                               -> monitor.py (live progress)
+
+Main scripts
+------------
+
+catalog.py
+  Discovers Hindi and English series from the site sitemap, queries the site's
+  episode-list API, and saves a resumable catalog. It does not download audio.
+
+osho_dl.py
+  Downloads catalogued audio into:
+    <destination>/<Language>/<Series>/
+
+  It resumes interrupted downloads, checks remote byte sizes and basic audio
+  headers, preserves suspect files as .bad rather than deleting them, and
+  writes manifest.json, anomalies.md, and a STATUS.md in each series folder.
+
+monitor.py
+  A read-only terminal progress display for osho_dl.py. It shows completed
+  episodes, download speed, disk space, possible stalls, and an ETA.
+
+Research / validation scripts
+-----------------------------
+
+probe.py
+  Inspects HTML pages and searches for audio links.
+
+probe2.py
+  Examines Next.js JSON page data and audio-file fields.
+
+probe3.py
+  Tests crawling a series through episode JSON and looks for gaps or duplicate
+  episode indices.
+
+probe4.py
+  Tests likely site API endpoints.
+
+probe5.py
+  Investigates pagination and episode-list response fields.
+
+probe6.py
+  An older sitemap-based series-catalog builder; catalog.py is the fuller
+  replacement.
+
+probe_output/
+-------------
+
+Contains saved research and catalog artifacts, not downloaded audio:
+
+  catalog.json                 Current catalog used by osho_dl.py.
+  sitemap_urls.txt             Sitemap URLs collected from the site.
+  series_catalog*.json         Earlier catalog-discovery results.
+  unclaimed_slugs.txt          Sitemap pages not assigned to a series list.
+  api_*.json and json_*.json   Captured API/page-data samples.
+  structure_*.txt              Compact outlines of sampled JSON structures.
+  series_page_*.html,
+  episode_1.html,
+  page1_all_links.txt          HTML and link samples from early probes.
+
+Current catalog snapshot
+------------------------
+
+The saved catalog currently contains 352 series: 176 Hindi and 176 English.
+It lists 5,522 episodes in total (2,462 Hindi and 3,060 English).

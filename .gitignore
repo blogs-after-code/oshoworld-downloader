@@ -1,0 +1,7 @@
+venv/
+probe_output/
+__pycache__/
+*.mp3
+*.part
+*.bad
+manifest.json
